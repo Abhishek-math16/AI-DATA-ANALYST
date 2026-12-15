@@ -1,0 +1,27 @@
+﻿# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+.venv-eval/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies and build output
+/frontend/node_modules/
+/frontend/dist/
+*.tsbuildinfo
+
+# Local database and generated data
+/aba_history.db
+/aba_history.db-journal
+/aba_history.db-shm
+/aba_history.db-wal
+/infra/storage/parquet/
+*.parquet
+
+# Local archive
+/frontend.zip

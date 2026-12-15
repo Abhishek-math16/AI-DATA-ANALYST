@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6400" height="3600" viewBox="0 0 6400 3600">
+<title>Autonomous AI Data Analyst - end-to-end architecture map</title><desc>Layered system architecture showing users, React frontend, FastAPI APIs, security, ingestion, LangGraph agents, provider chain, guardrails, evaluation, reporting, observability, persistence, and external model services.</desc>
+<defs>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#edf3f8"/></linearGradient>
+ <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#173553"/><stop offset="1" stop-color="#0f2945"/></linearGradient>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#b9c7d4" stroke-width="1" opacity=".28"/></pattern>
+ <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#173553" flood-opacity=".12"/></filter>
+ <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0 0L11 5.5L0 11z" fill="#52677d"/></marker>
+</defs>
+<rect x="0" y="0" width="6400" height="3600" rx="0" fill="url(#paper)" stroke="none" stroke-width="0" />
+<rect x="0" y="0" width="6400" height="3600" rx="0" fill="url(#grid)" stroke="none" stroke-width="0" />
+<rect x="65" y="45" width="4300" height="255" rx="27" fill="url(#title)" stroke="#173553" stroke-width="2" filter="url(#shadow)"/>
+<text x="100" y="130" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="800" fill="#ffffff">AUTONOMOUS AI DATA ANALYST</text>
+<text x="102" y="190" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="650" fill="#dbe8f5">END-TO-END APPLICATION ARCHITECTURE  |  COMPONENTS, CONTROL FLOW &amp; DATA FLOW</text>
+<text x="102" y="242" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="500" fill="#b7cadd">Repository-aligned system map  |  Frontend, APIs, LangGraph, AI providers, safety, observability and storage</text>
+<rect x="4420" y="45" width="1910" height="255" rx="24" fill="#f7fafc" stroke="#9baebd" stroke-width="3" />
+<text x="4460" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="800" fill="#18283b">LEGEND</text>
+<rect x="4460" y="110" width="22" height="22" rx="6" fill="#3182bd" stroke="none" stroke-width="0" />
+<text x="4496" y="130" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#34475d">Blue  User / frontend</text>
+<rect x="5380" y="110" width="22" height="22" rx="6" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="5416" y="130" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#34475d">Teal  API / data pipeline</text>
+<rect x="4460" y="158" width="22" height="22" rx="6" fill="#d04a45" stroke="none" stroke-width="0" />
+<text x="4496" y="178" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#34475d">Red  auth / safety gates</text>
+<rect x="5380" y="158" width="22" height="22" rx="6" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="5416" y="178" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#34475d">Purple  AI / LangGraph</text>
+<rect x="4460" y="206" width="22" height="22" rx="6" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="4496" y="226" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#34475d">Green  outputs / providers</text>
+<rect x="5380" y="206" width="22" height="22" rx="6" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5416" y="226" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#34475d">Gray  persistence / observability</text>
+<rect x="65" y="340" width="500" height="220" rx="19" fill="#3182bd" stroke="none" stroke-width="0" />
+<text x="92" y="442.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Users &amp; Product UI</text>
+<text x="710" y="326" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#3182bd">01  CLIENT EXPERIENCE</text>
+<rect x="720" y="350" width="620" height="185" rx="18" fill="#ffffff" stroke="#3182bd" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="350" width="9" height="185" rx="5" fill="#3182bd" stroke="none" stroke-width="0" />
+<text x="747" y="389" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Analyst / Admin</text>
+<text x="747" y="425" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="450" fill="#34475d">Browser session; ask questions, inspect results,</text>
+<text x="747" y="455" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="450" fill="#34475d">manage datasets and security.</text>
+<rect x="1390" y="350" width="1580" height="185" rx="18" fill="#ffffff" stroke="#3182bd" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1390" y="350" width="9" height="185" rx="5" fill="#3182bd" stroke="none" stroke-width="0" />
+<text x="1417" y="389" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">React + TypeScript + Vite</text>
+<text x="1417" y="425" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="450" fill="#34475d">Shared AppSidebar; AI Analyst, Analysis History, Datasets, BI Dashboard, AI Observability, Trust &amp; Assurance, Profile &amp; Security.</text>
+<rect x="3020" y="350" width="1330" height="185" rx="18" fill="#ffffff" stroke="#3182bd" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3020" y="350" width="9" height="185" rx="5" fill="#3182bd" stroke="none" stroke-width="0" />
+<text x="3047" y="389" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Workspace interactions</text>
+<text x="3047" y="425" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="450" fill="#34475d">Upload/select datasets; ask analyses; view Plotly charts, BI filters, history, evaluation details and exports.</text>
+<rect x="4400" y="350" width="1270" height="185" rx="18" fill="#ffffff" stroke="#3182bd" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4400" y="350" width="9" height="185" rx="5" fill="#3182bd" stroke="none" stroke-width="0" />
+<text x="4427" y="389" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Axios API client</text>
+<text x="4427" y="425" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="450" fill="#34475d">Axios calls to FastAPI on :8000; CORS allows localhost:5173.</text>
+<path d="M1345,445 L1380,445" fill="none" stroke="#52677d" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M2975,445 L3010,445" fill="none" stroke="#52677d" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M4355,445 L4390,445" fill="none" stroke="#52677d" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="65" y="585" width="500" height="250" rx="19" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="92" y="702.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">API Gateway</text>
+<text x="710" y="571" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#168f94">02  FASTAPI ROUTERS  |  backend/app/main.py</text>
+<rect x="720" y="605" width="530" height="210" rx="18" fill="#e9f7f6" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="747" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Application</text>
+<text x="747" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">CORS, startup, DB init; mounts backend API</text>
+<text x="747" y="710" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">routers.</text>
+<rect x="1280" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1280" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="1307" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/auth</text>
+<text x="1307" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Register/login, MFA, profile, sessions</text>
+<rect x="1925" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1925" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="1952" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/datasets</text>
+<text x="1952" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Upload, select, list, delete, history</text>
+<rect x="2570" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2570" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="2597" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/analysis</text>
+<text x="2597" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Ask analyst; dashboard filters</text>
+<rect x="3215" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3215" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="3242" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/conversations</text>
+<text x="3242" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Save and manage analysis history</text>
+<rect x="3860" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3860" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="3887" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/monitor</text>
+<text x="3887" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Traces, metrics, AI kill switch</text>
+<rect x="4505" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4505" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="4532" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/trust-assurance</text>
+<text x="4532" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Safety, evals, governance, reports</text>
+<rect x="5150" y="605" width="620" height="210" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5150" y="605" width="9" height="210" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="5177" y="644" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">/api/export</text>
+<text x="5177" y="680" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">PDF, DOCX, CSV, JSON, XLSX, HTML</text>
+<rect x="65" y="850" width="500" height="240" rx="19" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="92" y="962.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Security &amp; Auth</text>
+<text x="710" y="836" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#cf514c">03  REQUEST AUTHORIZATION &amp; PRE-LLM SAFETY</text>
+<rect x="720" y="870" width="790" height="190" rx="18" fill="#fff0ed" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="870" width="9" height="190" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="747" y="909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">JWT token</text>
+<text x="747" y="945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Identity claim</text>
+<path d="M1513,965 L1532,965" fill="none" stroke="#b95751" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1537" y="870" width="790" height="190" rx="18" fill="#fff0ed" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1537" y="870" width="9" height="190" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="1564" y="909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Active session</text>
+<text x="1564" y="945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Owner + session match</text>
+<path d="M2330,965 L2349,965" fill="none" stroke="#b95751" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="2354" y="870" width="790" height="190" rx="18" fill="#fff0ed" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2354" y="870" width="9" height="190" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="2381" y="909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">MFA / RBAC</text>
+<text x="2381" y="945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">TOTP; DB role checks</text>
+<path d="M3147,965 L3166,965" fill="none" stroke="#b95751" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="3171" y="870" width="790" height="190" rx="18" fill="#fff0ed" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3171" y="870" width="9" height="190" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="3198" y="909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Kill switch</text>
+<text x="3198" y="945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Admin policy check</text>
+<path d="M3964,965 L3983,965" fill="none" stroke="#b95751" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="3988" y="870" width="790" height="190" rx="18" fill="#fff0ed" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3988" y="870" width="9" height="190" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="4015" y="909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">G01-G04 / G07</text>
+<text x="4015" y="945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Injection, size, unsafe content, rate, schema</text>
+<path d="M4781,965 L4800,965" fill="none" stroke="#b95751" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="4805" y="870" width="790" height="190" rx="18" fill="#fff0ed" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4805" y="870" width="9" height="190" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="4832" y="909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">G03 BLOCK</text>
+<text x="4832" y="945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Harmful request stops before planner/model</text>
+<rect x="65" y="1105" width="500" height="280" rx="19" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="92" y="1237.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Dataset Ingestion</text>
+<text x="92" y="1267.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">&amp; Session Data</text>
+<text x="710" y="1091" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#168f94">04  TABULAR DATA PIPELINE  |  session-scoped Parquet</text>
+<rect x="720" y="1130" width="790" height="225" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="1130" width="9" height="225" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="747" y="1169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Upload API</text>
+<text x="747" y="1205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">CSV / XLSX / XLS; max 50 MB</text>
+<path d="M1513,1240 L1532,1240" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1537" y="1130" width="790" height="225" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1537" y="1130" width="9" height="225" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="1564" y="1169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Validate + profile</text>
+<text x="1564" y="1205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Pandas parse, normalize headers, reject empty input</text>
+<path d="M2330,1240 L2349,1240" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="2354" y="1130" width="790" height="225" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2354" y="1130" width="9" height="225" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="2381" y="1169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">PII + schema scan</text>
+<text x="2381" y="1205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Sample scan; nulls, types, uniqueness, profile</text>
+<path d="M3147,1240 L3166,1240" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="3171" y="1130" width="790" height="225" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3171" y="1130" width="9" height="225" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="3198" y="1169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Persist</text>
+<text x="3198" y="1205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">PyArrow writes isolated session Parquet</text>
+<path d="M3964,1240 L3983,1240" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="3988" y="1130" width="790" height="225" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3988" y="1130" width="9" height="225" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="4015" y="1169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Activate dataset</text>
+<text x="4015" y="1205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">SessionManager binds active dataset + conversation state</text>
+<path d="M4781,1240 L4800,1240" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="4805" y="1130" width="790" height="225" rx="18" fill="#eef9f8" stroke="#168f94" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4805" y="1130" width="9" height="225" rx="5" fill="#168f94" stroke="none" stroke-width="0" />
+<text x="4832" y="1169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Query surface</text>
+<text x="4832" y="1205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">DuckDB view over Parquet; read-only sandbox</text>
+<rect x="65" y="1405" width="500" height="440" rx="19" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="92" y="1617.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Orchestration &amp;</text>
+<text x="92" y="1647.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">LangGraph</text>
+<text x="710" y="1391" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#8153a6">05  ANALYSIS WORKFLOW  |  agents/graph.py  (LangGraph StateGraph)</text>
+<rect x="720" y="1430" width="4930" height="390" rx="20" fill="#f6f0fa" stroke="#8153a6" stroke-width="3" />
+<rect x="750" y="1480" width="925" height="205" rx="18" fill="#ffffff" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="750" y="1480" width="9" height="205" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="777" y="1519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">input_guardrail</text>
+<text x="777" y="1555" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">G01-G09 / G12; G03 blocks before LLM</text>
+<path d="M1680,1585 L1712,1585" fill="none" stroke="#8153a6" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1720" y="1480" width="925" height="205" rx="18" fill="#ffffff" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1720" y="1480" width="9" height="205" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="1747" y="1519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">planner_supervisor</text>
+<text x="1747" y="1555" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Intent routing / selected specialist</text>
+<path d="M2650,1585 L2682,1585" fill="none" stroke="#8153a6" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="2690" y="1480" width="925" height="205" rx="18" fill="#ffffff" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2690" y="1480" width="9" height="205" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="2717" y="1519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">critic_agent</text>
+<text x="2717" y="1555" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Review; retry SQL or stop</text>
+<path d="M3620,1585 L3652,1585" fill="none" stroke="#8153a6" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="3660" y="1480" width="925" height="205" rx="18" fill="#ffffff" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3660" y="1480" width="9" height="205" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="3687" y="1519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">writer_and_guardrail</text>
+<text x="3687" y="1555" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">NarrativeOutput + G12/G13 checks</text>
+<path d="M4590,1585 L4622,1585" fill="none" stroke="#8153a6" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="4630" y="1480" width="925" height="205" rx="18" fill="#ffffff" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4630" y="1480" width="9" height="205" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="4657" y="1519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">visualization</text>
+<text x="4657" y="1555" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Conditional; skipped on refusal</text>
+<text x="760" y="1775" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#9b302a">Blocked G03 path: static safety response -&gt; END (no planner, provider, dataset query, evaluation, or chart).</text>
+<rect x="65" y="1860" width="500" height="300" rx="19" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="92" y="2002.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Agent Registry</text>
+<text x="710" y="1846" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#8153a6">06  INTENT-SPECIFIC AGENTS  |  local compute + provider-assisted planning/writing</text>
+<rect x="720" y="1880" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="1880" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="747" y="1919" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Overview / KPI</text>
+<text x="747" y="1955" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Totals, distributions, top performers</text>
+<rect x="1965" y="1880" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1965" y="1880" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="1992" y="1919" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">SQL analyst</text>
+<text x="1992" y="1955" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Structured SQLPlan; one SELECT</text>
+<rect x="3210" y="1880" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3210" y="1880" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="3237" y="1919" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Data quality</text>
+<text x="3237" y="1955" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Missingness, duplicates, health score</text>
+<rect x="4455" y="1880" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4455" y="1880" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="4482" y="1919" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Statistics / Pareto</text>
+<text x="4482" y="1955" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Pandas, NumPy, correlations, 80/20</text>
+<rect x="720" y="2020" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="2020" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="747" y="2059" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Anomaly detection</text>
+<text x="747" y="2095" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">IQR fences + z-score threshold</text>
+<rect x="1965" y="2020" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1965" y="2020" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="1992" y="2059" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Forecasting</text>
+<text x="1992" y="2095" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Ridge vs HistGradientBoosting; chronological 80/20</text>
+<rect x="3210" y="2020" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3210" y="2020" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="3237" y="2059" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Dashboard agent</text>
+<text x="3237" y="2095" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">KPI widgets, slicers, BI dashboard specs</text>
+<rect x="4455" y="2020" width="1200" height="125" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4455" y="2020" width="9" height="125" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="4482" y="2059" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Clarification / HITL</text>
+<text x="4482" y="2095" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Ambiguous request -&gt; follow-up prompt</text>
+<rect x="65" y="2180" width="500" height="300" rx="19" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="92" y="2322.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">AI Platform &amp;</text>
+<text x="92" y="2352.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Model Gateway</text>
+<text x="710" y="2166" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#8153a6">07  CONFIGURED PROVIDER ROUTER  |  invoke_llm()</text>
+<rect x="720" y="2200" width="1580" height="235" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="2200" width="9" height="235" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="747" y="2239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">LLM Gateway</text>
+<text x="747" y="2275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="450" fill="#34475d">PII-scrub prompt; Pydantic structured output; JSON-schema retry; logs provider, model and failure.</text>
+<rect x="2330" y="2200" width="1070" height="235" rx="18" fill="#eff9f3" stroke="#3b9873" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2330" y="2200" width="9" height="235" rx="5" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="2357" y="2239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Primary: TCS GenAI Lab</text>
+<text x="2357" y="2275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">ChatOpenAI-compatible; configured GPT-4.1-mini deployment</text>
+<path d="M2298,2315 L2320,2315" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="12 10"/>
+<rect x="3440" y="2200" width="1070" height="235" rx="18" fill="#eff9f3" stroke="#3b9873" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3440" y="2200" width="9" height="235" rx="5" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="3467" y="2239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Fallback 1: Ollama</text>
+<text x="3467" y="2275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Local ChatOllama; gemma3:4b; 120 s request timeout</text>
+<path d="M3408,2315 L3430,2315" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="12 10"/>
+<rect x="4550" y="2200" width="1070" height="235" rx="18" fill="#eff9f3" stroke="#3b9873" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4550" y="2200" width="9" height="235" rx="5" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="4577" y="2239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Fallback 2: Gemini</text>
+<text x="4577" y="2275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">ChatGoogleGenerativeAI; gemini-3.5-flash-lite (GEMINI_MODEL)</text>
+<rect x="5700" y="2200" width="640" height="235" rx="18" fill="#f7f2fa" stroke="#8153a6" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5700" y="2200" width="9" height="235" rx="5" fill="#8153a6" stroke="none" stroke-width="0" />
+<text x="5727" y="2239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Call sites</text>
+<text x="5727" y="2275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">SQLPlan</text>
+<text x="5727" y="2310" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">NarrativeOutput</text>
+<text x="5727" y="2345" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">LLM judge</text>
+<path d="M5550,2315 L5688,2315" fill="none" stroke="#8153a6" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="12 10"/>
+<rect x="65" y="2500" width="500" height="330" rx="19" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="92" y="2657.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Safety &amp;</text>
+<text x="92" y="2687.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Evaluation</text>
+<text x="710" y="2486" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#cf514c">08  OUTPUT SAFETY, ASSURANCE &amp; EVALUATION</text>
+<rect x="720" y="2520" width="1660" height="275" rx="18" fill="#fff2ef" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="2520" width="9" height="275" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="747" y="2559" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Guardrail controls</text>
+<text x="747" y="2595" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">G08-G10: read-only SQL, dangerous function/table block, DuckDB resource limits.</text>
+<text x="747" y="2630" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">G12: redact PII in model input/output. G13: verify answer numbers against query/KPI/forecast evidence.</text>
+<rect x="2410" y="2520" width="1660" height="275" rx="18" fill="#fff2ef" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2410" y="2520" width="9" height="275" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="2437" y="2559" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">LLM judge</text>
+<text x="2437" y="2595" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">Answer relevancy, faithfulness, hallucination risk, contextual relevancy, business correctness, instruction compliance.</text>
+<text x="2437" y="2630" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">Uses the configured model router; skips blocked/refused runs or missing evidence.</text>
+<rect x="4100" y="2520" width="1700" height="275" rx="18" fill="#fff2ef" stroke="#cf514c" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4100" y="2520" width="9" height="275" rx="5" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="4127" y="2559" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Refusal / safety gate</text>
+<text x="4127" y="2595" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">G03 blocks explicit harmful request forms before any model call.</text>
+<text x="4127" y="2630" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">If a provider still refuses: response_refused -&gt; END; clear chart, table, KPI, dashboard and forecast outputs.</text>
+<path d="M2388,2660 L2398,2660" fill="none" stroke="#cf514c" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M4078,2660 L4088,2660" fill="none" stroke="#cf514c" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="65" y="2850" width="500" height="290" rx="19" fill="#718096" stroke="none" stroke-width="0" />
+<text x="92" y="2987.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Trust, Outputs &amp;</text>
+<text x="92" y="3017.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Storage</text>
+<text x="710" y="2836" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#718096">09  PRODUCT OUTPUTS  |  AUDIT, REPORTS &amp; OBSERVABILITY</text>
+<rect x="720" y="2870" width="1210" height="235" rx="18" fill="#eff9f3" stroke="#3b9873" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="2870" width="9" height="235" rx="5" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="747" y="2909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">BI Dashboard</text>
+<text x="747" y="2945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">KPIs, segment/category/state slicers, trends, matrix and Plotly charts.</text>
+<rect x="1970" y="2870" width="1210" height="235" rx="18" fill="#eff9f3" stroke="#3b9873" stroke-width="3" filter="url(#shadow)"/>
+<rect x="1970" y="2870" width="9" height="235" rx="5" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="1997" y="2909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Trust &amp; Assurance</text>
+<text x="1997" y="2945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">Overview, AI Safety, Evaluations, Governance and Reports.</text>
+<rect x="3220" y="2870" width="1210" height="235" rx="18" fill="#eff9f3" stroke="#3b9873" stroke-width="3" filter="url(#shadow)"/>
+<rect x="3220" y="2870" width="9" height="235" rx="5" fill="#3b9873" stroke="none" stroke-width="0" />
+<text x="3247" y="2909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Report exports</text>
+<text x="3247" y="2945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="450" fill="#34475d">Authenticated, evidence-backed PDF / DOCX / CSV / JSON / XLSX / HTML.</text>
+<rect x="4470" y="2870" width="1210" height="235" rx="18" fill="#f2f5f8" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4470" y="2870" width="9" height="235" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="4497" y="2909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">SQLAlchemy persistence</text>
+<text x="4497" y="2945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">User, UserSession, Conversation, AgentTrace, LLMCallLog, SystemConfig, AssuranceRecord.</text>
+<rect x="5720" y="2870" width="620" height="235" rx="18" fill="#f2f5f8" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5720" y="2870" width="9" height="235" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5747" y="2909" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Telemetry</text>
+<text x="5747" y="2945" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Tokens, cost, latency, provider, status; optional Langfuse.</text>
+<path d="M1940,2990 L1962,2990" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M3190,2990 L3212,2990" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M4440,2990 L4462,2990" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M5690,2990 L5712,2990" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="65" y="3180" width="500" height="220" rx="19" fill="#34495e" stroke="none" stroke-width="0" />
+<text x="92" y="3282.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Infrastructure &amp;</text>
+<text x="92" y="3312.0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="750" fill="#ffffff">Runtime</text>
+<text x="710" y="3166" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#34495e">10  LOCAL / DEPLOYMENT BOUNDARY</text>
+<rect x="720" y="3200" width="1600" height="165" rx="18" fill="#f2f5f8" stroke="#34495e" stroke-width="3" filter="url(#shadow)"/>
+<rect x="720" y="3200" width="9" height="165" rx="5" fill="#34495e" stroke="none" stroke-width="0" />
+<text x="747" y="3239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Frontend dev server</text>
+<text x="747" y="3275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Vite :5173; React SPA; Axios API base localhost:8000.</text>
+<rect x="2360" y="3200" width="1600" height="165" rx="18" fill="#f2f5f8" stroke="#34495e" stroke-width="3" filter="url(#shadow)"/>
+<rect x="2360" y="3200" width="9" height="165" rx="5" fill="#34495e" stroke="none" stroke-width="0" />
+<text x="2387" y="3239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Backend runtime</text>
+<text x="2387" y="3275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">FastAPI :8000; .env configuration; JWT/session middleware; LangGraph compiled on startup.</text>
+<rect x="4000" y="3200" width="1680" height="165" rx="18" fill="#f2f5f8" stroke="#34495e" stroke-width="3" filter="url(#shadow)"/>
+<rect x="4000" y="3200" width="9" height="165" rx="5" fill="#34495e" stroke="none" stroke-width="0" />
+<text x="4027" y="3239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">Storage / provider runtime</text>
+<text x="4027" y="3275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Parquet session files; DATABASE_URL SQLAlchemy store; Ollama :11434 when local fallback is enabled.</text>
+<path d="M2328,3282 L2350,3282" fill="none" stroke="#34495e" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="5885" y="340" width="445" height="1830" rx="20" fill="#f8fafc" stroke="#9aa9b7" stroke-width="3" />
+<text x="5920" y="385" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#334155">CONNECTED</text>
+<text x="5920" y="416" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#334155">PROVIDERS</text>
+<rect x="5910" y="470" width="395" height="130" rx="18" fill="#ffffff" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="470" width="9" height="130" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="509" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">TCS</text>
+<text x="5937" y="545" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">GenAI Lab</text>
+<path d="M6108,605 L6108,625" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="5910" y="635" width="395" height="130" rx="18" fill="#ffffff" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="635" width="9" height="130" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">OLLAMA</text>
+<text x="5937" y="710" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Local model</text>
+<path d="M6108,770 L6108,790" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="5910" y="800" width="395" height="130" rx="18" fill="#ffffff" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="800" width="9" height="130" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="839" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">GEMINI</text>
+<text x="5937" y="875" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Google API</text>
+<path d="M6108,935 L6108,955" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="5910" y="965" width="395" height="130" rx="18" fill="#ffffff" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="965" width="9" height="130" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="1004" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">LANGFUSE</text>
+<text x="5937" y="1040" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="450" fill="#34475d">Optional trace export</text>
+<text x="5915" y="1185" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#52677d">No external BI</text>
+<text x="5915" y="1213" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#52677d">renderer required;</text>
+<text x="5915" y="1241" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#52677d">dashboard specs</text>
+<text x="5915" y="1269" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#52677d">use local data.</text>
+<rect x="5885" y="2240" width="445" height="960" rx="20" fill="#f8fafc" stroke="#9aa9b7" stroke-width="3" />
+<text x="5920" y="2285" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="800" fill="#334155">DATA / AUDIT</text>
+<rect x="5910" y="2340" width="395" height="155" rx="18" fill="#f2f5f8" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="2340" width="9" height="155" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="2379" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">SQL DB</text>
+<text x="5937" y="2415" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">DATABASE_URL</text>
+<rect x="5910" y="2530" width="395" height="155" rx="18" fill="#f2f5f8" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="2530" width="9" height="155" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="2569" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">PARQUET</text>
+<text x="5937" y="2605" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Per-session files</text>
+<rect x="5910" y="2720" width="395" height="155" rx="18" fill="#f2f5f8" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="2720" width="9" height="155" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="2759" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">TRACE</text>
+<text x="5937" y="2795" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">SQLite + optional Langfuse</text>
+<rect x="5910" y="2910" width="395" height="155" rx="18" fill="#f2f5f8" stroke="#718096" stroke-width="3" filter="url(#shadow)"/>
+<rect x="5910" y="2910" width="9" height="155" rx="5" fill="#718096" stroke="none" stroke-width="0" />
+<text x="5937" y="2949" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="750" fill="#172033">EXPORT</text>
+<text x="5937" y="2985" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="450" fill="#34475d">Evidence-backed formats</text>
+<rect x="660" y="850" width="28" height="1970" rx="8" fill="#cf514c" stroke="none" stroke-width="0" />
+<text x="678" y="2770" transform="rotate(-90 678 2770)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#ffffff" letter-spacing="1">PRE-LLM INPUT G03  |  SQL / OUTPUT G08-G13</text>
+<path d="M1200,535 L1200,595" fill="none" stroke="#3182bd" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1190,835 L1190,860" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M3320,1360 L3320,1420" fill="none" stroke="#168f94" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M3350,1825 L3350,2188" fill="none" stroke="#8153a6" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="14 10"/>
+<path d="M5000,1830 L5000,2858" fill="none" stroke="#718096" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="3 10"/>
+<rect x="65" y="3420" width="6265" height="125" rx="18" fill="#173553" stroke="#173553" stroke-width="1" />
+<text x="100" y="3467" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="800" fill="#a9c7e2">FLOW KEY</text>
+<path d="M260,3460 L390,3460" fill="none" stroke="#c4d3e3" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="415" y="3468" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#ffffff">API / data / control flow</text>
+<path d="M760,3460 L890,3460" fill="none" stroke="#b39ddb" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="14 10"/>
+<text x="915" y="3468" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#ffffff">LLM calls and structured result</text>
+<path d="M1360,3460 L1490,3460" fill="none" stroke="#9fb3c8" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="3 10"/>
+<text x="1515" y="3468" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="550" fill="#ffffff">trace / telemetry</text>
+<text x="6260" y="3468" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="500" fill="#c5d4e3" text-anchor="end">Architecture based on repository modules and current provider configuration.</text>
+<text x="100" y="3515" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="500" fill="#d4e0ed">Safety behavior: G03 input blocks terminate before planner/provider calls; model refusals stop before visualization and clear analytical payloads.</text>
+</svg>
